@@ -165,7 +165,7 @@ const FLOORPLANS = [
     rooms: { A: ['Room 336', 'wood', 'in'], B: ['Room 334', 'mint', 'in'], C: ['Room 338', 'rose', 'in'], D: ['Hallway', 'tile'], E: ['Room 333', 'lilac', 'in'], F: ['Room 335', 'sky', 'in'], G: ['Room 337', 'court', 'in'] },
     map: ['BBBAAACC', 'BBBAAACC', 'BBBAAACC', 'DDDAAACC', 'DDDDDDDD', 'EEEFFGGG', 'EEEFFGGG', 'EEEFFGGG'],
     objects: 'bed 1,4 2x1; desk 1,5; bed 1,6 2x1; chair 3,5; dresser 4,6; bed 1,1 2x1; desk 1,2; chair 2,2; plant 1,3; wardrobe 3,1; wardrobe 1,7; bed 1,8 2x1; desk 3,8; carpet 4,7 1x2; vending 4,1; bench 5,2; cooler 5,5; plant 5,8; desk 6,1; bed 6,2 1x2; bed 7,1 2x1; wardrobe 8,3; desk 6,4; chair 7,4; bed 7,5 2x1; bed 6,6 2x1; desk 6,8; carpet 7,7; dresser 8,6; bed 8,7 1x2',
-    suspects: ['Alexander', 'Emmert', 'Inez', 'Jonathan', 'Nellie', 'Ronald', 'Walter'], victim: 'Virginia',
+    suspects: ['Alexander', 'Charles', 'Emmert', 'Inez', 'Nellie', 'Ronald', 'Walter'], victim: 'Virginia',
     recipe: { mix: MIX.springHard, tier: 4, minTier: 4, score: [29, 42], need: NOT, sets: 45000 }
   },
   {

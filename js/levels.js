@@ -1448,9 +1448,16 @@ const LEVELS = [
     ]
    },
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "on", "t": "bed" },
+     { "k": "notsame", "p": "Alexander" }
+    ]
+   },
+   {
     "name": "Emmert",
     "clues": [
-     { "k": "rows", "p": "Jonathan", "d": 6 }
+     { "k": "rows", "p": "Charles", "d": 6 }
     ]
    },
    {
@@ -1458,13 +1465,6 @@ const LEVELS = [
     "clues": [
      { "k": "same", "p": "Emmert" },
      { "k": "beside", "t": "desk" }
-    ]
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "on", "t": "bed" },
-     { "k": "notsame", "p": "Alexander" }
     ]
    },
    {
@@ -2223,6 +2223,13 @@ const LEVELS = [
     ]
    },
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "beside", "t": "table" },
+     { "k": "corner" }
+    ]
+   },
+   {
     "name": "Henry",
     "clues": [
      { "k": "alone" }
@@ -2235,17 +2242,10 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "beside", "t": "table" },
-     { "k": "corner" }
-    ]
-   },
-   {
     "name": "Pearl",
     "clues": [
      { "k": "rows", "p": "Inez", "d": -7 },
-     { "k": "cols", "p": "Jonathan", "d": 4 }
+     { "k": "cols", "p": "Charles", "d": 4 }
     ]
    },
    {
@@ -2653,10 +2653,17 @@ const LEVELS = [
   ],
   "people": [
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "room", "room": "B" },
+     { "k": "east", "p": "Martha" }
+    ]
+   },
+   {
     "name": "Doris",
     "clues": [
      { "k": "beside", "t": "plant" },
-     { "k": "rows", "p": "Jonathan", "d": 5 }
+     { "k": "rows", "p": "Charles", "d": 5 }
     ]
    },
    {
@@ -2664,13 +2671,6 @@ const LEVELS = [
     "clues": [
      { "k": "alone" },
      { "k": "on", "t": "bench" }
-    ]
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "room", "room": "B" },
-     { "k": "east", "p": "Martha" }
     ]
    },
    {
@@ -3612,7 +3612,7 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "rows", "p": "Raus", "d": -2 }
     ]
@@ -3851,7 +3851,7 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "room", "room": "D" },
      { "k": "cols", "p": "Bruce", "d": -1 }
@@ -4621,6 +4621,14 @@ const LEVELS = [
   ],
   "people": [
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "beside", "t": "washer" },
+     { "k": "corner" }
+    ],
+    "role": "professor"
+   },
+   {
     "name": "Dorothy",
     "clues": [
      { "k": "bare" }
@@ -4640,14 +4648,6 @@ const LEVELS = [
      { "k": "on", "t": "carpet" }
     ],
     "role": "staff"
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "beside", "t": "washer" },
-     { "k": "corner" }
-    ],
-    "role": "professor"
    },
    {
     "name": "Katherine",
@@ -5674,7 +5674,7 @@ const LEVELS = [
     "role": "professor"
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "rows", "p": "Charles", "d": 10 }
     ],
@@ -5683,7 +5683,7 @@ const LEVELS = [
    {
     "name": "Katherine",
     "clues": [
-     { "k": "cols", "p": "Jonathan", "d": -7 }
+     { "k": "cols", "p": "James", "d": -7 }
     ],
     "role": "professor"
    },
@@ -5926,6 +5926,12 @@ const LEVELS = [
     ]
    },
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "alone" }
+    ]
+   },
+   {
     "name": "Dorothy",
     "clues": [
      { "k": "beside", "t": "chair" },
@@ -5936,12 +5942,6 @@ const LEVELS = [
     "name": "Emmert",
     "clues": [
      { "k": "beside", "t": "whiteboard" }
-    ]
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "alone" }
     ]
    },
    {
@@ -5959,7 +5959,7 @@ const LEVELS = [
    {
     "name": "Zane",
     "clues": [
-     { "k": "east", "p": "Jonathan" },
+     { "k": "east", "p": "Charles" },
      { "k": "beside", "t": "bench" }
     ]
    }
@@ -6462,6 +6462,13 @@ const LEVELS = [
     ]
    },
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "rows", "p": "Nellie", "d": -2 },
+     { "k": "beside", "t": "sofa" }
+    ]
+   },
+   {
     "name": "Doris",
     "clues": [
      { "k": "cols", "p": "Zane", "d": 2 },
@@ -6489,13 +6496,6 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "rows", "p": "Nellie", "d": -2 },
-     { "k": "beside", "t": "sofa" }
-    ]
-   },
-   {
     "name": "Nellie",
     "clues": [
      { "k": "beside", "t": "sculpture" }
@@ -6510,7 +6510,7 @@ const LEVELS = [
   ],
   "victim": "Vianne",
   "counts": { "H": 1, "A": 0 },
-  "par": { "tier": 4, "score": 44 }
+  "par": { "tier": 4, "score": 38 }
  },
  {
   "id": 57,
@@ -7151,6 +7151,16 @@ const LEVELS = [
     ]
    },
    {
+    "name": "Charles",
+    "clues": [
+     {
+      "k": "or",
+      "a": { "k": "on", "t": "chair" },
+      "b": { "k": "beside", "t": "lectern" }
+     }
+    ]
+   },
+   {
     "name": "Dorothy",
     "clues": [
      { "k": "on", "t": "bench" },
@@ -7166,16 +7176,6 @@ const LEVELS = [
     "clues": [
      { "k": "beside", "t": "bleachers" },
      { "k": "cols", "p": "Zane", "d": 4 }
-    ]
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     {
-      "k": "or",
-      "a": { "k": "on", "t": "chair" },
-      "b": { "k": "beside", "t": "lectern" }
-     }
     ]
    },
    {
@@ -8589,6 +8589,13 @@ const LEVELS = [
     ]
    },
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "room", "room": "F" },
+     { "k": "cols", "p": "Francis", "d": -7 }
+    ]
+   },
+   {
     "name": "Dorothy",
     "clues": [
      { "k": "beside", "t": "bookshelf" },
@@ -8606,13 +8613,6 @@ const LEVELS = [
     "name": "George",
     "clues": [
      { "k": "rows", "p": "Nellie", "d": 2 }
-    ]
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "room", "room": "F" },
-     { "k": "cols", "p": "Francis", "d": -7 }
     ]
    },
    {
@@ -8905,7 +8905,7 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "notsame", "p": "Samuel" }
     ]
@@ -9654,7 +9654,7 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "east", "p": "Ronald" }
     ]
@@ -9681,7 +9681,7 @@ const LEVELS = [
    {
     "name": "Tyler",
     "clues": [
-     { "k": "south", "p": "Jonathan" },
+     { "k": "south", "p": "James" },
      { "k": "diag", "p": "Katherine" }
     ]
    }
@@ -10398,6 +10398,12 @@ const LEVELS = [
   ],
   "people": [
    {
+    "name": "Charles",
+    "clues": [
+     { "k": "north", "p": "Helen" }
+    ]
+   },
+   {
     "name": "Edith",
     "clues": [
      { "k": "on", "t": "carpet" },
@@ -10421,12 +10427,6 @@ const LEVELS = [
     "name": "Helen",
     "clues": [
      { "k": "same", "p": "Francis" }
-    ]
-   },
-   {
-    "name": "Jonathan",
-    "clues": [
-     { "k": "north", "p": "Helen" }
     ]
    },
    {
@@ -10468,7 +10468,7 @@ const LEVELS = [
    "Sheary",
    "Wallace"
   ],
-  "par": { "tier": 5, "score": 55 }
+  "par": { "tier": 5, "score": 59 }
  },
  {
   "id": 83,
@@ -11075,7 +11075,7 @@ const LEVELS = [
     ]
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "beside", "t": "wardrobe" },
      { "k": "room", "room": "F" }
@@ -11117,7 +11117,7 @@ const LEVELS = [
    {
     "name": "Sheary",
     "clues": [
-     { "k": "same", "p": "Jonathan" }
+     { "k": "same", "p": "James" }
     ]
    }
   ],
@@ -12458,7 +12458,7 @@ const LEVELS = [
     "role": "professor"
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "diag", "p": "Linda" },
      { "k": "beside", "t": "seat" }
@@ -13223,7 +13223,7 @@ const LEVELS = [
     "role": "student"
    },
    {
-    "name": "Jonathan",
+    "name": "James",
     "clues": [
      { "k": "cols", "p": "Linwood", "d": 1 },
      { "k": "corner" }

@@ -100,7 +100,7 @@ New idea: head counts for some areas.
 | 53 | Holland Yates Hall Admissions | Third Floor | 9 x 9 | Hard | 34 |
 | 54 | Carrier Library | First Floor | 10 x 10 | Hard | 38 |
 | 55 | Carrier Library | Second Floor | 10 x 10 | Hard | 39 |
-| 56 | Carrier Library | Third Floor | 10 x 10 | Hard | 44 |
+| 56 | Carrier Library | Third Floor | 10 x 10 | Hard | 38 |
 | 57 | Convocation Center | Arena Level | 10 x 10 | Expert | 44 |
 | 58 | Convocation Center | Concourse Level | 11 x 11 | Expert | 45 |
 | 59 | Grafton-Stovall Theatre | Movie Night | 11 x 11 | Expert | 56 |
@@ -147,7 +147,7 @@ New idea: the murderer is lying.
 | Case | Place | Floor or scene | Size | Difficulty | Score |
 | --- | --- | --- | --- | --- | --- |
 | 81 | Wilson Hall | First Floor | 10 x 10 | Hard | 54 |
-| 82 | Wilson Hall | Second Floor | 11 x 11 | Hard | 55 |
+| 82 | Wilson Hall | Second Floor | 11 x 11 | Hard | 59 |
 | 83 | Wilson Hall | Third Floor | 11 x 11 | Expert | 48 |
 | 84 | Hotel Madison | First Floor | 11 x 11 | Expert | 55 |
 | 85 | Hotel Madison | Second Floor | 11 x 11 | Expert | 63 |

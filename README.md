@@ -1,6 +1,6 @@
 # JMU Murduko
 
-**Version 1.0.0** ([release info](#release-info))
+**Version 1.0.1** ([release info](#release-info))
 
 A campus murder mystery logic puzzle made in p5.js. Place every suspect on the
 floor plan using their clues, then name the person who was alone with the victim.
@@ -117,6 +117,11 @@ Fonts: Atkinson Hyperlegible (Braille Institute) and Zilla Slab (Mozilla), both 
 the SIL Open Font License. Licenses are in `libraries/fonts`.
 
 ## Release info
+
+### 1.0.1: Charles King (December 29, 2026)
+
+* Replaced Jonathan (Alger) with Charles, named for Charles King of King Hall.
+* Where a case already had a C name, James takes the part instead.
 
 ### 1.0.0: All 100 cases (December 29, 2026)
 

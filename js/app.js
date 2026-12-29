@@ -138,6 +138,7 @@ const Game = {
     this.marks = this.saved.marks[level.id] || { placed: {}, notes: {}, crosses: [] };
     // Forget anyone saved from an older version of this level.
     for (const n of Object.keys(this.marks.placed)) if (!this.b.names.includes(n)) delete this.marks.placed[n];
+    for (const i of Object.keys(this.marks.notes)) this.marks.notes[i] = this.marks.notes[i].filter((n) => this.b.names.includes(n));
     this.past = []; this.future = []; this.flagged = [];
     this.person = this.b.names.find((n) => this.marks.placed[n] === undefined) || this.b.names[0];
     this.setTool('place');

@@ -5,6 +5,10 @@
  */
 const RELEASES = [
   {
+    version: '1.0.1', date: '2026-12-29', title: 'Charles King',
+    notes: ['Replaced Jonathan (Alger) with Charles, named for Charles King of King Hall.', 'Where a case already had a C name, James takes the part instead.']
+  },
+  {
     version: '1.0.0', date: '2026-12-29', title: 'All 100 cases',
     notes: [
       'Added cases 21 to 100, floor by floor, in all 35 campus locations.',

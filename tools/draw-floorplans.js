@@ -238,22 +238,30 @@ const VICTIMS = ('Vada Vadim Valentina Valentine Vandy Vashti Vasily Veda Vega V
   'Vickie Viggo Vilma Vincent Vincenzo Viola Violeta Vita Vitale Vittoria Vivek Viveca Vivienne Vladimir Vonda Vonetta Vivica Valeria ' +
   'Vinay Vianne Vikram Valencia Vaida Virginie').split(' ');
 
+// Names taken out of the game. They still take part in the draw, so that every other
+// floor and cast stays the same, and then the first stand-in whose letter is free
+// takes their place.
+const RETIRED = ['Jonathan'];
+const STAND_INS = ['Charles', 'James'];
+const recast = (cast) => cast.map((name) => (!RETIRED.includes(name) ? name
+  : STAND_INS.find((x) => !cast.some((y) => y !== name && y[0] === x[0])))).sort();
+
 /** Turn scenes into the same kind of floor plan that floorplans.js has. */
 function drawAll(scenes, mixFor) {
   const uses = {};
   const byLetter = {};
-  Object.keys(JMU_NAMES).forEach((x) => { (byLetter[x[0]] = byLetter[x[0]] || []).push(x); });
+  Object.keys(JMU_NAMES).concat(RETIRED).sort().forEach((x) => { (byLetter[x[0]] = byLetter[x[0]] || []).push(x); });
   return scenes.map((scene, order) => {
     const rnd = random(8000 + scene.id * 101);
     const term = Math.ceil(scene.id / 10) - 1, place = (scene.id - 1) % 10, n = TERMS[term].sizes[place];
     // Suspects: different first letters, sharing the work fairly. J, A, and D come up often.
     const letters = ['J', ...shuffle(Object.keys(byLetter).filter((x) => x !== 'J'), rnd)
       .sort((x, y) => (rnd() < 0.5 ? 0 : 'AD'.includes(y) - 'AD'.includes(x)))].slice(0, n - 1);
-    const suspects = letters.map((x) => {
+    const suspects = recast(letters.map((x) => {
       const pick = shuffle(byLetter[x], rnd).sort((p, q) => (uses[p] || 0) - (uses[q] || 0))[0];
       uses[pick] = (uses[pick] || 0) + 1;
       return pick;
-    }).sort();
+    }));
     let best = null;
     for (let t = 0; t < 400; t++) {
       const plan = layOut(scene, n, rnd);
