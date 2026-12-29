@@ -1,0 +1,52 @@
+/*
+ * names.js - where each suspect's first name comes from at JMU.
+ * Sources: jmu.edu building histories and naming announcements (checked Dec 2026).
+ * The characters are invented. Only the first names are borrowed.
+ */
+const JMU_NAMES = {
+  Agness: 'Dingledine Hall (Agness Dingledine)',
+  Alexander: 'Gabbin Hall (Alexander Gabbin)',
+  Althea: 'Johnston Hall (Althea Loose Johnston)',
+  Anthony: 'Anthony-Seeger Hall (Katherine Anthony)',
+  Bernice: 'Varner House (Bernice Varner)',
+  Bruce: 'Forbes Center for the Performing Arts (Bruce Forbes)',
+  Charles: 'King Hall (Charles King) and Wampler Hall (Charles Wampler Jr.)',
+  Clyde: 'Shorts Hall (Clyde Shorts)',
+  Conrad: 'Logan Hall (Conrad Logan)',
+  Doris: 'Harper Allen-Lee Hall (Doris Harper Allen)',
+  Dorothy: 'Garber Hall (Dorothy Garber)',
+  Edith: 'Edith J. Carrier Arboretum',
+  Emmert: 'Ikenberry Hall (J. Emmert Ikenberry)',
+  Francis: 'Bell Hall (Francis Bell Jr.)',
+  George: 'Keezell Hall (George Keezell)',
+  Helen: 'White Hall (Helen Mugler White)',
+  Henry: 'Converse Hall (Henry Converse)',
+  Inez: 'Roop Hall (Inez Graybeal Roop)',
+  James: 'James Madison University (James Madison)',
+  Joanne: 'Gabbin Hall (Joanne Gabbin)',
+  John: 'Wayland Hall (John Wayland)',
+  Jonathan: 'Alger Hall (Jonathan Alger)',
+  Julian: 'Burruss Hall (Julian Burruss, first president)',
+  Katherine: 'Anthony-Seeger Hall (Katherine Anthony)',
+  Linda: 'Holland Yates Hall (Linda Yates)',
+  Linwood: 'Rose Library (Linwood Rose)',
+  Lois: 'Forbes Center for the Performing Arts (Lois Cardarella Forbes)',
+  Margaret: 'Hoffman Hall (Margaret Vance Hoffman)',
+  Martha: 'Grafton-Stovall Theatre (Martha Grafton)',
+  Mills: 'Godwin Hall (Mills Godwin)',
+  Nellie: 'McGraw-Long Hall (Nellie Long)',
+  Otto: 'Frederikson Hall (Otto Frederikson)',
+  Paul: 'Paul Jennings Hall and Holland Yates Hall (Paul Holland)',
+  Pearl: 'Moody Hall (Pearl Moody)',
+  Raus: 'Hanson Hall (Raus Hanson)',
+  Robert: 'Harper Allen-Lee Hall (Robert Walker Lee)',
+  Ronald: 'Carrier Library (Ronald Carrier)',
+  Russell: 'Weaver Hall (Russell Weaver)',
+  Samuel: 'Duke Hall (Samuel Page Duke)',
+  Sheary: 'Darcus Johnson Hall (Sheary Darcus Johnson)',
+  Tyler: 'Miller Hall (G. Tyler Miller)',
+  Wallace: 'Chandler Hall (Wallace Chandler)',
+  Walter: 'Gifford Hall (Walter Gifford)',
+  Zane: 'Showker Hall (Zane Showker)'
+};
+if (typeof module !== 'undefined') module.exports = { JMU_NAMES };

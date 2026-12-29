@@ -1,18 +1,196 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-    <script src="./libraries/p5.js"></script>
-    <script src="./libraries/p5.sound.min.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JMU Murduko</title>
+  <meta name="description" content="A campus murder mystery logic puzzle made in p5.js. Place every suspect, then name the murderer.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23450084'/%3E%3Cpath d='M6 25V7h4l6 9 6-9h4v18h-5V15l-5 7-5-7v10z' fill='%23CBB677'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="./libraries/p5.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the game</a>
+  <header class="top">
+    <h1><a href="#levels">JMU Murduko</a></h1>
+    <nav aria-label="Main">
+      <a class="btn on-dark" id="nav-levels" href="#levels">All cases</a>
+      <button class="btn on-dark" id="open-help" type="button">How to play</button>
+    </nav>
+  </header>
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  
+  <main id="content" tabindex="-1">
+    <noscript><p>JMU Murduko needs JavaScript to run.</p></noscript>
 
-</body></html>
+    <!-- ============ Case list ============ -->
+    <section id="view-levels" aria-labelledby="levels-title">
+      <h2 id="levels-title" tabindex="-1">Pick a building</h2>
+      <p class="lede">Something has happened on campus. Read the clues, work out exactly where everyone was, and name the person who was alone with the victim.</p>
+      <p class="version" id="version-top"></p>
+
+      <form id="start-form" class="start">
+        <label for="start-at">Start at case</label>
+        <input id="start-at" type="number" inputmode="numeric" min="1" max="100" required aria-describedby="start-help">
+        <button class="btn primary" type="submit">Open case</button>
+        <p id="start-help">Every case is open. Solving one marks all the cases before it finished, so on a new device you can pick up where you left off.</p>
+        <p id="start-error" class="error" role="alert"></p>
+      </form>
+      <p id="progress" class="progress"></p>
+      <nav aria-label="Jump to a term"><ul id="term-links" class="term-links"></ul></nav>
+
+      <div id="level-list"></div>
+      <p><button class="btn" id="open-reset" type="button">Clear my saved progress</button></p>
+
+      <section aria-labelledby="release-title" class="releases">
+        <h3 id="release-title">Release info</h3>
+        <div id="releases"></div>
+      </section>
+    </section>
+
+    <!-- ============ One case ============ -->
+    <section id="view-case" aria-labelledby="case-title" hidden>
+      <div class="case-head">
+        <h2 id="case-title" tabindex="-1"></h2>
+        <p id="case-meta"></p>
+        <p id="case-story"></p>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <h3 id="result-title" tabindex="-1"></h3>
+        <p id="result-text"></p>
+        <p id="result-actions"></p>
+      </div>
+
+      <div class="scene">
+        <div class="board-col">
+          <div id="board">
+            <!-- p5 puts its canvas here. The grid on top takes clicks, touch, and keys. -->
+            <div id="grid" role="grid" aria-labelledby="case-title" aria-describedby="grid-help"></div>
+          </div>
+          <p id="grid-help" class="sr">Use the arrow keys to move around the floor plan. Press a person's first letter to pick them. Press Enter to place them, X to cross out a square, or Delete to clear it.</p>
+          <p id="inspect" class="inspect" aria-hidden="true">Point at or move to a square to see what is there.</p>
+          <div id="status" class="status" role="status"></div>
+          <div id="hint-action"></div>
+          <div id="tray" class="tray" role="group" aria-label="Pick a person"></div>
+          <p id="current" class="current"></p>
+
+          <div class="tools">
+            <fieldset class="modes">
+              <legend>When I choose a square</legend>
+              <label><input type="radio" name="tool" value="place" checked><span>Place</span></label>
+              <label><input type="radio" name="tool" value="pencil"><span>Pencil in</span></label>
+              <label><input type="radio" name="tool" value="cross"><span>Cross out</span></label>
+            </fieldset>
+            <div class="row">
+              <button class="btn" id="undo" type="button">Undo</button>
+              <button class="btn" id="redo" type="button">Redo</button>
+              <button class="btn" id="check" type="button">Check my work</button>
+              <button class="btn" id="hint" type="button">Hint</button>
+              <button class="btn" id="restart" type="button">Start over</button>
+            </div>
+            <label class="option"><input type="checkbox" id="shade" checked> <span>Dot the squares in rows and columns that are taken</span></label>
+          </div>
+          <p><button class="btn primary" id="accuse" type="button">Name the murderer</button></p>
+        </div>
+
+        <div class="notes-col">
+          <div id="general"></div>
+          <h3>Clues</h3>
+          <ul id="clues" class="clues"></ul>
+          <h3>Areas</h3>
+          <ul id="areas" class="areas"></ul>
+          <h3>People can be here</h3>
+          <ul id="key-open" class="key"></ul>
+          <h3>Blocked, nobody can be here</h3>
+          <ul id="key-blocked" class="key"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Characters and events are made up. Suspects borrow first names from people honored on JMU buildings. <button class="link" id="open-names" type="button">See where each name comes from</button></p>
+    <p>A Chaos for Order game inspired by Murdoku by Manuel Garand. Not affiliated with or endorsed by Murdoku or James Madison University.</p>
+    <p id="version-foot"></p>
+  </footer>
+
+  <!-- ============ Dialogs ============ -->
+  <dialog id="dlg-help" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <p>Work out where everyone was. Whoever was alone with the victim is the murderer.</p>
+    <h3>The rules</h3>
+    <ul>
+      <li>Every row has exactly one person. Every column has exactly one person.</li>
+      <li>Thick stone walls divide the building into areas.</li>
+      <li>Striped squares are blocked. Nobody can stand on a table, a plant, or a bookshelf.</li>
+      <li>Beside means directly north, south, east, or west in the same area. Diagonal does not count, and neither does the far side of a wall.</li>
+      <li>Alone means nobody else was in that area. A corner is a square with walls on two sides that meet.</li>
+      <li>North is the top of the plan.</li>
+      <li>The victim was in an area with exactly one other person: the murderer.</li>
+    </ul>
+    <h3>Solving</h3>
+    <ol>
+      <li>Pick a person, then choose a square to place them. Choose it again to take them off.</li>
+      <li>Not sure yet? Pencil in a maybe, or cross out squares that cannot work.</li>
+      <li>When everyone is placed, choose Name the murderer.</li>
+    </ol>
+    <p>Every case can be solved by logic alone. You never need to guess, and there is no timer.</p>
+    <h3>Ideas that later cases add</h3>
+    <ul>
+      <li>Special rules appear in a box above the clues. They might say every area had somebody in it, or give a head count. Head counts include the victim.</li>
+      <li>Some people are students, professors, or staff members, and some areas are only for one of those groups.</li>
+      <li>On the same kind of object means two people were both on a chair, or both on a bed, and so on.</li>
+      <li>Diagonally next to means one row and one column away. Walls do not matter for this one.</li>
+      <li>In an either-or clue, exactly one half is true.</li>
+      <li>In some cases three people are under suspicion, one of them is the murderer, and the murderer's clue is false. Try each one and see whose story falls apart.</li>
+    </ul>
+    <h3>Keys on the floor plan</h3>
+    <dl class="keys">
+      <div><dt>Arrow keys</dt><dd>Move one square</dd></div>
+      <div><dt>First letter</dt><dd>Pick that person</dd></div>
+      <div><dt>Enter or Space</dt><dd>Use the current tool</dd></div>
+      <div><dt>X</dt><dd>Cross out the square</dd></div>
+      <div><dt>Delete or Backspace</dt><dd>Clear the square</dd></div>
+      <div><dt>Ctrl+Z or Cmd+Z</dt><dd>Undo</dd></div>
+    </dl>
+    <button class="btn primary" type="button" data-close>Close</button>
+  </dialog>
+
+  <dialog id="dlg-accuse" aria-labelledby="accuse-title">
+    <form id="accuse-form" method="dialog">
+      <h2 id="accuse-title">Name the murderer</h2>
+      <fieldset><legend id="accuse-legend"></legend><div id="accuse-list" class="accuse-list"></div></fieldset>
+      <p id="accuse-error" class="error" role="alert"></p>
+      <div class="row">
+        <button class="btn primary" type="submit">Accuse</button>
+        <button class="btn" type="button" data-close>Keep investigating</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-names" aria-labelledby="names-title">
+    <h2 id="names-title">Where each name comes from</h2>
+    <p>These first names belong to people honored on JMU buildings. The characters in this game are not those people. Victims have invented names that start with V.</p>
+    <dl id="names-list" class="keys"></dl>
+    <button class="btn primary" type="button" data-close>Close</button>
+  </dialog>
+
+  <dialog id="dlg-reset" aria-labelledby="reset-title">
+    <h2 id="reset-title">Clear saved progress?</h2>
+    <p>This removes your solved cases and everything you have placed, on this device only. You cannot undo it.</p>
+    <div class="row">
+      <button class="btn primary" id="reset-yes" type="button">Clear progress</button>
+      <button class="btn" type="button" data-close>Keep my progress</button>
+    </div>
+  </dialog>
+
+  <script src="js/objects.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/names.js"></script>
+  <script src="js/version.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/level-plan.js"></script>
+  <script src="js/app.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
